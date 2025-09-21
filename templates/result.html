@@ -1,0 +1,86 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="result-container">
+    <div class="result-header">
+        <h2>Analysis Results</h2>
+        <p>For image: {{ result.filename }}</p>
+    </div>
+    
+    <div class="prediction-result">
+        <div class="result-badge {{ 'pneumonia' if result.prediction == 'PNEUMONIA' else 'normal' }}">
+            {{ result.prediction }}
+        </div>
+        <div class="confidence">
+            Confidence: {{ (result.confidence * 100)|round(2) }}%
+        </div>
+    </div>
+    
+    <div class="image-comparison">
+        <div class="image-card">
+            <img src="data:image/png;base64,{{ result.original_image }}" alt="Original X-Ray">
+            <p class="image-title">Original Image</p>
+        </div>
+        <div class="image-card">
+            <img src="data:image/png;base64,{{ result.heatmap }}" alt="Heatmap Analysis">
+            <p class="image-title">AI Heatmap (Areas of interest)</p>
+        </div>
+    </div>
+    
+    <div class="result-explanation">
+        <h3>What this means:</h3>
+        {% if result.prediction == 'PNEUMONIA' %}
+            <p>The AI has detected patterns consistent with pneumonia in the chest X-ray. 
+            Please consult with a healthcare professional for a definitive diagnosis and treatment plan.</p>
+        {% else %}
+            <p>The AI did not detect signs of pneumonia in the chest X-ray. 
+            However, this should not replace professional medical evaluation.</p>
+        {% endif %}
+        
+        <div class="disclaimer">
+            <p><strong>Disclaimer:</strong> This AI tool is for assistance only and not a replacement for professional medical diagnosis. 
+            Always consult with a qualified healthcare provider for medical advice.</p>
+        </div>
+    </div>
+    
+    <div class="actions">
+        <a href="{{ url_for('upload_file') }}" class="action-button primary">
+            <i class="fas fa-redo"></i> Analyze Another Image
+        </a>
+        <a href="{{ url_for('index') }}" class="action-button secondary">
+            <i class="fas fa-home"></i> Return Home
+        </a>
+    </div>
+</div>
+
+<style>
+.result-explanation {
+    background: #f8f9fa;
+    padding: 1.5rem;
+    border-radius: 10px;
+    margin-bottom: 2rem;
+}
+
+.result-explanation h3 {
+    color: #2c3e50;
+    margin-bottom: 1rem;
+}
+
+.result-explanation p {
+    margin-bottom: 1rem;
+    color: #7f8c8d;
+}
+
+.disclaimer {
+    background: #fff3cd;
+    border-left: 4px solid #ffc107;
+    padding: 1rem;
+    margin-top: 1rem;
+}
+
+.disclaimer p {
+    color: #856404;
+    margin-bottom: 0;
+}
+</style>
+{% endblock %}

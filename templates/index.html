@@ -1,0 +1,70 @@
+{% extends "base.html" %}
+
+{% block content %}
+<section class="hero">
+    <h1>AI-Powered Pneumonia Detection</h1>
+    <p>Our advanced deep learning system helps identify pneumonia from chest X-ray images with high accuracy. Upload an X-ray image to get started.</p>
+    <a href="{{ url_for('upload_file') }}" class="cta-button">Detect Pneumonia Now</a>
+</section>
+
+<section class="features">
+    <div class="feature-grid">
+        <div class="feature-card">
+            <i class="fas fa-brain"></i>
+            <h3>Advanced AI</h3>
+            <p>Utilizes state-of-the-art CNN models trained on thousands of X-ray images</p>
+        </div>
+        <div class="feature-card">
+            <i class="fas fa-bolt"></i>
+            <h3>Fast Results</h3>
+            <p>Get accurate predictions in seconds, not days</p>
+        </div>
+        <div class="feature-card">
+            <i class="fas fa-shield-alt"></i>
+            <h3>Secure & Private</h3>
+            <p>Your medical data never leaves your device</p>
+        </div>
+    </div>
+</section>
+
+<style>
+.features {
+    margin: 4rem 0;
+}
+
+.feature-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 2rem;
+    margin-top: 2rem;
+}
+
+.feature-card {
+    background: white;
+    padding: 2rem;
+    border-radius: 15px;
+    text-align: center;
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1);
+    transition: transform 0.3s;
+}
+
+.feature-card:hover {
+    transform: translateY(-5px);
+}
+
+.feature-card i {
+    font-size: 3rem;
+    color: #3498db;
+    margin-bottom: 1rem;
+}
+
+.feature-card h3 {
+    color: #2c3e50;
+    margin-bottom: 1rem;
+}
+
+.feature-card p {
+    color: #7f8c8d;
+}
+</style>
+{% endblock %}

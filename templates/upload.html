@@ -1,0 +1,45 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="upload-container" id="upload-container">
+    <h2 class="animate__animated animate__fadeInDown">Upload Chest X-Ray Image</h2>
+    <p class="animate__animated animate__fadeInUp">Please upload a chest X-ray image in PNG, JPG, or JPEG format</p>
+    
+    <form method="post" enctype="multipart/form-data" id="upload-form">
+        <div class="upload-area animate__animated animate__zoomIn" id="drop-zone">
+            <i class="fas fa-cloud-upload-alt"></i>
+            <p class="upload-text">Drag & drop your X-ray image here or click to browse</p>
+            <input type="file" name="file" id="file-input" accept="image/*" hidden>
+            <button type="button" class="upload-button">
+                Select Image
+            </button>
+        </div>
+        
+        {% with messages = get_flashed_messages() %}
+            {% if messages %}
+                <div class="error-message animate__animated animate__shakeX">
+                    {% for message in messages %}
+                        <p>{{ message }}</p>
+                    {% endfor %}
+                </div>
+            {% endif %}
+        {% endwith %}
+        
+        <div id="preview-container" style="display: none; margin-top: 2rem;" class="animate__animated">
+            <img id="preview-image" style="max-width: 100%; border-radius: 8px;">
+            <button type="submit" class="upload-button" style="margin-top: 1rem;">
+                Analyze Image
+            </button>
+        </div>
+    </form>
+</div>
+
+<script>
+// This will be handled by the main script.js
+// Additional upload page specific animations can be added here
+document.addEventListener('DOMContentLoaded', function() {
+    const uploadContainer = document.getElementById('upload-container');
+    uploadContainer.classList.add('loaded');
+});
+</script>
+{% endblock %}

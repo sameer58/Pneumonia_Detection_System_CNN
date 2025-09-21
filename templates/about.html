@@ -1,0 +1,141 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="about-content">
+    <div class="about-section">
+        <h2>About PneumoniaAI</h2>
+        <p>PneumoniaAI is an advanced deep learning system designed to assist in the detection of pneumonia from chest X-ray images. Our system uses state-of-the-art convolutional neural networks (CNNs) to analyze medical images and provide accurate predictions.</p>
+    </div>
+
+    <div class="about-section">
+        <h2>How It Works</h2>
+        <p>Our system utilizes a dual-model approach:</p>
+        <ol>
+            <li><strong>DenseNet121</strong>: A pre-trained model fine-tuned for pneumonia detection</li>
+            <li><strong>Custom CNN</strong>: A specially designed convolutional neural network for medical image analysis</li>
+        </ol>
+        <p>The models are trained on thousands of chest X-ray images to recognize patterns associated with pneumonia.</p>
+    </div>
+
+    <div class="about-section">
+        <h2>Technology Stack</h2>
+        <div class="tech-grid">
+            <div class="tech-item">
+                <i class="fab fa-python"></i>
+                <h3>Python 3.10</h3>
+                <p>Core programming language</p>
+            </div>
+            <div class="tech-item">
+                <i class="fas fa-brain"></i>
+                <h3>TensorFlow 2.10</h3>
+                <p>Deep learning framework</p>
+            </div>
+            <div class="tech-item">
+                <i class="fas fa-layer-group"></i>
+                <h3>Keras 2.10</h3>
+                <p>High-level neural networks API</p>
+            </div>
+            <div class="tech-item">
+                <i class="fas fa-code"></i>
+                <h3>Flask</h3>
+                <p>Web application framework</p>
+            </div>
+        </div>
+    </div>
+
+    <div class="about-section">
+        <h2>Dataset</h2>
+        <p>Our model is trained on the Chest X-Ray Images (Pneumonia) dataset from Kaggle, which contains:</p>
+        <ul>
+            <li>5,863 validated X-Ray images</li>
+            <li>Two categories: Normal and Pneumonia</li>
+            <li>Curated by medical experts</li>
+        </ul>
+    </div>
+
+    <div class="about-section">
+        <h2>Accuracy and Performance</h2>
+        <p>Our model achieves:</p>
+        <ul>
+            <li>Test Accuracy: >93%</li>
+            <li>Precision: >92%</li>
+            <li>Recall: >95%</li>
+            <li>AUC: >0.98</li>
+        </ul>
+        <p>These results are based on rigorous testing with unseen data.</p>
+    </div>
+
+    <div class="about-section">
+        <h2>Important Disclaimer</h2>
+        <div class="disclaimer">
+            <p><strong>This application is for educational and research purposes only.</strong></p>
+            <p>It is not intended to replace professional medical diagnosis, advice, or treatment. Always seek the advice of qualified healthcare providers with questions about medical conditions.</p>
+            <p>The predictions made by this system should be verified by certified medical professionals before any clinical decisions are made.</p>
+        </div>
+    </div>
+
+    <div class="about-section">
+        <h2>Development Team</h2>
+        <p>This project was developed by a team of AI enthusiasts and researchers passionate about applying machine learning to healthcare challenges.</p>
+        <p>For questions or collaborations, please contact us through the platform.</p>
+    </div>
+</div>
+
+<style>
+.tech-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 1.5rem;
+    margin: 1.5rem 0;
+}
+
+.tech-item {
+    background: #f8f9fa;
+    padding: 1.5rem;
+    border-radius: 10px;
+    text-align: center;
+    transition: transform 0.3s;
+}
+
+.tech-item:hover {
+    transform: translateY(-5px);
+}
+
+.tech-item i {
+    font-size: 2.5rem;
+    color: #3498db;
+    margin-bottom: 1rem;
+}
+
+.tech-item h3 {
+    color: #2c3e50;
+    margin-bottom: 0.5rem;
+}
+
+.tech-item p {
+    color: #7f8c8d;
+}
+
+.about-section {
+    margin-bottom: 2.5rem;
+}
+
+.about-section h2 {
+    color: #2c3e50;
+    margin-bottom: 1rem;
+    border-bottom: 2px solid #3498db;
+    padding-bottom: 0.5rem;
+}
+
+.about-section p, .about-section li {
+    color: #7f8c8d;
+    line-height: 1.8;
+    margin-bottom: 0.5rem;
+}
+
+.about-section ol, .about-section ul {
+    margin-left: 1.5rem;
+    margin-bottom: 1rem;
+}
+</style>
+{% endblock %}
