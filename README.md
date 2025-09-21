@@ -5,8 +5,6 @@
 
 A powerful deep learning model built with TensorFlow and Keras to accurately detect pneumonia from chest X-ray images. This project aims to provide a reliable tool to assist medical professionals in making faster, more informed diagnoses.
 
-![Project Banner](https://user-images.githubusercontent.com/26179770/189438407-52a4667a-18b3-4623-a8a5-051cbaf3f39a.png)
-*(Feel free to replace this with a screenshot of your own results or a project banner!)*
 
 ---
 
